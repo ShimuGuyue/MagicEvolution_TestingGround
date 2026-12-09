@@ -88,6 +88,8 @@ x86_64-w64-mingw32-objdump -p build/MagicEvolution_TestingGround.exe | grep "DLL
 | 枚举值 | 大驼峰 | `MenuAction::StartGame` |
 | 函数、方法 | **小写 + 下划线** | `load_ui_font()`、`handle_event()` |
 | 普通变量（局部、全局） | **小写 + 下划线** | `exe_dir`、`total_height` |
+| 私有成员变量 | **`m_` + 小写 + 下划线** | `m_window_size`、`m_buttons` |
+| 编译期常量 | **全大写 + 下划线** | `WINDOW_WIDTH`、`BUTTON_GAP` |
 | 命名空间 | 小写 | `magicevo` |
 | 文件名 | 小写 + 下划线 | `menu_page.cpp` |
 
