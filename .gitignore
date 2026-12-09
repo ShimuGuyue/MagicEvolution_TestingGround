@@ -1,2 +1,6 @@
 # Build files
 build/
+
+# IDE settings
+.vscode/
+*.code-workspace

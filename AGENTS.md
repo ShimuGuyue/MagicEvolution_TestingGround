@@ -40,6 +40,7 @@ rm -rf build
 cmake -S . -B build -G Ninja \
   -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
   -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/toolchains/mingw.cmake" \
+  -DVCPKG_TARGET_ARCHITECTURE=x64 \
   -DVCPKG_TARGET_TRIPLET=x64-mingw-static \
   -DCMAKE_BUILD_TYPE=Release
 
