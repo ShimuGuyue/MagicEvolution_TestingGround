@@ -80,4 +80,22 @@ x86_64-w64-mingw32-objdump -p build/MagicEvolution_TestingGround.exe | grep "DLL
 
 ### 3.2 编码风格
 
-+   
+**命名**
+
+| 种类 | 规则 | 示例 |
+| --- | --- | --- |
+| 类型、枚举类型 | 大驼峰 | `MenuPage`、`MenuAction` |
+| 枚举值 | 大驼峰 | `MenuAction::StartGame` |
+| 函数、方法 | **小写 + 下划线** | `load_ui_font()`、`handle_event()` |
+| 普通变量（局部、全局） | **小写 + 下划线** | `exe_dir`、`total_height` |
+| 命名空间 | 小写 | `magicevo` |
+| 文件名 | 小写 + 下划线 | `menu_page.cpp` |
+
+**其他**
+
+- 禁止 `using namespace std;`，统一写 `std::`。
+- RAII 管理资源，禁止裸 `new` / `delete`；优先 `std::unique_ptr`、`std::span`、`std::string_view`。
+- 优先 `const` / `constexpr`；避免宏（平台条件编译除外）。
+- 跨模块错误用 `std::expected` 返回，不让异常穿过模块边界。
+- 注释说明「为什么」，不复述代码；注释用中文。
+- 所有文件 UTF-8 无 BOM、LF 换行。
