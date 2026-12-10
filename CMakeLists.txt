@@ -11,6 +11,12 @@ find_package(SFML 3 CONFIG REQUIRED COMPONENTS Graphics Window Audio System)
 
 add_executable(${PROJECT_NAME}
     src/main.cpp
+    src/core/platform.cpp
+)
+
+target_include_directories(${PROJECT_NAME}
+    PRIVATE
+        src
 )
 
 target_link_libraries(${PROJECT_NAME}

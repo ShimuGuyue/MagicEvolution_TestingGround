@@ -7,6 +7,8 @@ int main()
     shape.setFillColor(sf::Color::Green);
     // 设置控制台日志编码。
     core::setup_console_utf8();
+    // 设置进程 DPI 感知级别
+    core::enable_high_dpi_awareness();
 
     while (window.isOpen())
     {
