@@ -5,6 +5,8 @@ int main()
     sf::RenderWindow window(sf::VideoMode({200, 200}), "SFML works!");
     sf::CircleShape shape(100.f);
     shape.setFillColor(sf::Color::Green);
+    // 设置控制台日志编码。
+    core::setup_console_utf8();
 
     while (window.isOpen())
     {
