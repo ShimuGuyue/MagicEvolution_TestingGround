@@ -90,14 +90,30 @@ x86_64-w64-mingw32-objdump -p build/MagicEvolution_TestingGround.exe | grep "DLL
 | 普通变量（局部、全局） | **小写 + 下划线** | `exe_dir`、`total_height` |
 | 私有成员变量 | **`m_` + 小写 + 下划线** | `m_window_size`、`m_buttons` |
 | 编译期常量 | **全大写 + 下划线** | `WINDOW_WIDTH`、`BUTTON_GAP` |
-| 命名空间 | 小写 | `magicevo` |
+| 命名空间 | **与 `src/` 下一级目录同名** | `core`、`menu` |
 | 文件名 | 小写 + 下划线 | `menu_page.cpp` |
+
+**命名空间**
+
+- 有名命名空间取 `src/` 下的一级目录名：`src/core/` → `core`，`src/menu/` → `menu`。`src/` 根目录下的文件（如 `main.cpp`）不额外套命名空间。
+- 匿名命名空间写在文件作用域、**有名命名空间之前**（即有名命名空间之外），用于放置仅本文件可见的辅助函数与常量。
+- 禁止 `using namespace xxx;`，统一写 `xxx::`。
+
+**格式**
+
+- 所有语句块的左大括号**必须独立成行**（Allman 风格）：函数、分支（`if` / `else` / `switch`）、循环（`for` / `while` / `do`）、命名空间、类型定义（`class` / `struct` / `enum`）。
+- 单条语句的 `if-else` 分支体可省略大括号，省略时正文另起一行并缩进；循环体始终不可省略大括号。
+- 聚合初始化（`std::array{...}`、`sf::Color{...}`）的大括号属于初始化列表，不受上一条限制。
+
+**注释**
+
+- 文档注释（描述类型、函数、成员的注释）统一用 `/** ... */` 块注释风格，内容用中文。
+- 函数体内的行内说明用 `//`。
+- 注释说明「为什么」，不复述代码。
 
 **其他**
 
-- 禁止 `using namespace std;`，统一写 `std::`。
 - RAII 管理资源，禁止裸 `new` / `delete`；优先 `std::unique_ptr`、`std::span`、`std::string_view`。
 - 优先 `const` / `constexpr`；避免宏（平台条件编译除外）。
 - 跨模块错误用 `std::expected` 返回，不让异常穿过模块边界。
-- 注释说明「为什么」，不复述代码；注释用中文。
 - 所有文件 UTF-8 无 BOM、LF 换行。
