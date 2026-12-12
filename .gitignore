@@ -4,3 +4,6 @@ build/
 # IDE settings
 .vscode/
 *.code-workspace
+
+# Assets
+assets/

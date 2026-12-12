@@ -4,6 +4,7 @@
   "description": "Survivor-like game with spell programming",
   "builtin-baseline": "908da3a305a0a8028d9602ab241b433652b3df69",
   "dependencies": [
+    "boost-dll",
     {
       "name": "sfml",
       "default-features": false,

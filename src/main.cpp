@@ -10,6 +10,8 @@ int main()
     // 设置进程 DPI 感知级别
     core::enable_high_dpi_awareness();
 
+    // 加载 UI 字体。
+    const sf::Font font = core::load_ui_font();
     while (window.isOpen())
     {
         while (const std::optional event = window.pollEvent())
